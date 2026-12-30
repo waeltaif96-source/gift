@@ -1,59 +1,336 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بطاقة هدية</title>
+  <title>Interactive Romantic Gift Card</title>
   <style>
+    :root {
+      --bg: #f8e9ee;
+      --card: #ffffff;
+      --ink: #4a353c;
+      --accent: #c96b88;
+      --soft: #fceef3;
+    }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
+      background: linear-gradient(180deg, #fdf4f7 0%, var(--bg) 100%);
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #161b22, #0d1117);
-      font-family: system-ui, -apple-system, sans-serif;
-      color: #f0f6fc;
-      padding: 20px;
-      box-sizing: border-box;
+      padding: 18px;
+      overflow-x: hidden;٩
     }
-    .card {
-      max-width: 420px;
+    .floating {
+      position: fixed;
+      top: -40px;
+      font-size: 22px;
+      pointer-events: none;
+      animation: fall linear infinite;
+      opacity: 0.75;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+    .shell {
       width: 100%;
-      background: #21262d;
-      border: 1px solid #30363d;
-      border-radius: 20px;
-      padding: 32px 24px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      max-width: 430px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(10px);
+      border-radius: 28px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 50px rgba(156, 86, 110, 0.16);
+      position: relative;
+      z-index: 2;
     }
-    .badge {
-      display: inline-block;
-      background: rgba(247, 129, 102, 0.15);
-      color: #ffa657;
-      padding: 6px 14px;
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      font-family: system-ui, sans-serif;
+    }
+    .pill {
+      border: 0;
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 14px;
       border-radius: 999px;
-      font-size: 14px;
-      margin-bottom: 16px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      cursor: pointer;
     }
-    h1 {
-      margin: 0 0 12px;
+    .script {
+      text-align: center;
+      font-style: italic;
+      color: var(--accent);
       font-size: 28px;
+      margin: 6px 0 4px;
     }
-    p {
-      margin: 0;
-      line-height: 1.7;
-      color: #c9d1d9;
-      font-size: 17px;
+    .title {
+      text-align: center;
+      letter-spacing: 3px;
+      font-size: 20px;
+      margin: 0 0 22px;
+      font-family: system-ui, sans-serif;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .choice {
+      background: #fff;
+      border: 2px solid transparent;
+      border-radius: 20px;
+      padding: 18px 8px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(156, 86, 110, 0.08);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .choice:active, .choice.active {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+    .choice .emoji { font-size: 32px; display: block; margin-bottom: 8px; }
+    .choice .label {
+      font-family: system-ui, sans-serif;
+      font-size: 11px;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+    .panel {
+      display: none;
+      background: #fff;
+      border-radius: 24px;
+      padding: 26px 20px;
+      box-shadow: 0 14px 30px rgba(156, 86, 110, 0.1);
+      text-align: center;
+    }
+    .panel.show { display: block; }
+    .panel h2 {
+      font-style: italic;
+      color: var(--accent);
+      font-size: 30px;
+      margin: 0 0 6px;
+    }
+    .subtitle {
+      font-family: system-ui, sans-serif;
+      letter-spacing: 2.5px;
+      font-size: 12px;
+      margin-bottom: 14px;
+    }
+    .divider {
+      width: 56px;
+      height: 2px;
+      background: #f0cbd7;
+      margin: 0 auto 18px;
+    }
+    .panel p {
+      line-height: 1.75;
+      font-size: 16px;
+      margin: 0 0 14px;
+    }
+    .sign {
+      font-style: italic;
+      color: var(--accent);
+      font-size: 20px;
+      margin-top: 16px;
+    }
+    .photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .photo-box {
+      background: var(--soft);
+      border-radius: 16px;
+      padding: 28px 10px;
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 14px;
+      background: none;
+      border: 0;
+      color: #8b6b75;
+      font-family: system-ui, sans-serif;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+    }
+    .editor {
+      display: none;
+      margin-top: 14px;
+      background: #fff;
+      padding: 14px;
+      border-radius: 18px;
+      font-family: system-ui, sans-serif;
+    }
+    .editor.show { display: block; }
+    .editor input, .editor textarea {
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid #e6cfd7;
+      font-family: inherit;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="badge">🎁 هدية خاصة</div>
-    <h1>إليك هذه البطاقة</h1>
-    <p>رسالة محبة وتقدير من القلب، أتمنى لك يوماً جميلاً ومليئاً بالفرح.</p>
+  <div class="shell">
+    <div class="top-bar">
+      <button class="pill" id="musicBtn" type="button">🎵 Song</button>
+      <button class="pill" id="editBtn" type="button">✏️ Customize</button>
+    </div>
+
+    <div id="homeView">
+      <div class="script">A little surprise...</div>
+      <h1 class="title">CHOOSE ONE</h1>
+
+      <div class="grid">
+        <button class="choice" data-target="msgPanel" type="button">
+          <span class="emoji">💌</span>
+          <span class="label">MESSAGE</span>
+        </button>
+        <button class="choice active" data-target="picsPanel" type="button">
+          <span class="emoji">🧸</span>
+          <span class="label">FAV PICS</span>
+        </button>
+        <button class="choice" data-target="songPanel" type="button">
+          <span class="emoji">🌷</span>
+          <span class="label">A SONG</span>
+        </button>
+      </div>
+    </div>
+
+    <section class="panel show" id="msgPanel">
+      <h2 id="cardHeading">Joyeux Anniversaire</h2>
+      <div class="subtitle" id="cardSub">HEY BEAUTIFUL</div>
+      <div class="divider"></div>
+      <p id="p1">Just wanted to remind you how much you mean to me. You make even the most ordinary days feel special, and I'm so grateful to have you in my life.</p>
+      <p id="p2">Thank you for always being there, making me smile, and putting up with me. I honestly feel so lucky to call you mine.</p>
+      <p id="p3">I hope you never forget how loved, appreciated, and gorgeous you are. I can't wait to make more memories with you. I love you so much, and I'm always here for you.</p>
+      <div class="sign" id="cardSign">Forever yours 💕</div>
+      <button class="back-link" id="backBtn" type="button">← CLOSE ENVELOPE</button>
+    </section>
+
+    <section class="panel" id="picsPanel">
+      <h2>Fav Pics</h2>
+      <div class="subtitle">OUR MEMORIES</div>
+      <div class="divider"></div>
+      <div class="photos">
+        <div class="photo-box">📸 Memory 1</div>
+        <div class="photo-box">📸 Memory 2</div>
+        <div class="photo-box">📸 Memory 3</div>
+        <div class="photo-box">📸 Memory 4</div>
+      </div>
+      <button class="back-link" onclick="showHome()" type="button">← BACK</button>
+    </section>
+
+    <section class="panel" id="songPanel">
+      <h2>A Song</h2>
+      <div class="subtitle">PLAY FOR YOU</div>
+      <div class="divider"></div>
+      <p>Press <strong>🎵 Song</strong> at the top to toggle the soft melody.</p>
+      <button class="back-link" onclick="showHome()" type="button">← BACK</button>
+    </section>
+
+    <div class="editor" id="editorBox">
+      <input id="inHeading" placeholder="Heading (e.g. Joyeux Anniversaire)" />
+      <input id="inSub" placeholder="Subtitle (e.g. HEY BEAUTIFUL)" />
+      <textarea id="inMsg" rows="4" placeholder="Your message..."></textarea>
+      <button class="pill" id="saveCustom" type="button">Save Changes</button>
+    </div>
   </div>
+
+  <script>
+    const icons = ["🌸", "🌷", "💕", "🧸", "✨"];
+    for (let i = 0; i < 14; i++) {
+      const el = document.createElement("div");
+      el.className = "floating";
+      el.textContent = icons[i % icons.length];
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.animationDuration = (7 + Math.random() * 7) + "s";
+      el.style.animationDelay = (-Math.random() * 10) + "s";
+      document.body.appendChild(el);
+    }
+
+    const panels = document.querySelectorAll(".panel");
+    const choices = document.querySelectorAll(".choice");
+
+    function openPanel(id) {
+      panels.forEach(p => p.classList.toggle("show", p.id === id));
+    }
+    function showHome() {
+      openPanel("msgPanel");
+    }
+
+    choices.forEach(btn => {
+      btn.addEventListener("click", () => {
+        choices.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        openPanel(btn.dataset.target);
+      });
+    });
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      panels.forEach(p => p.classList.remove("show"));
+    });
+
+    const editorBox = document.getElementById("editorBox");
+    document.getElementById("editBtn").addEventListener("click", () => {
+      editorBox.classList.toggle("show");
+      document.getElementById("inHeading").value = document.getElementById("cardHeading").textContent;
+      document.getElementById("inSub").value = document.getElementById("cardSub").textContent;
+      document.getElementById("inMsg").value = document.getElementById("p1").textContent;
+    });
+
+    document.getElementById("saveCustom").addEventListener("click", () => {
+      document.getElementById("cardHeading").textContent = document.getElementById("inHeading").value || "Joyeux Anniversaire";
+      document.getElementById("cardSub").textContent = document.getElementById("inSub").value || "HEY BEAUTIFUL";
+      document.getElementById("p1").textContent = document.getElementById("inMsg").value || document.getElementById("p1").textContent;
+      editorBox.classList.remove("show");
+      openPanel("msgPanel");
+    });
+
+    let audioCtx, timer, playing = false;
+    const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46];
+    document.getElementById("musicBtn").addEventListener("click", () => {
+      if (!playing) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        let idx = 0;
+        playing = true;
+        document.getElementById("musicBtn").textContent = "⏸ Pause";
+        timer = setInterval(() => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = notes[idx % notes.length];
+          gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.6);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.62);
+          idx++;
+        }, 520);
+      } else {
+        clearInterval(timer);
+        if (audioCtx) audioCtx.close();
+        playing = false;
+        document.getElementById("musicBtn").textContent = "🎵 Song";
+      }
+    });
+  </script>
 </body>
 </html>
-
